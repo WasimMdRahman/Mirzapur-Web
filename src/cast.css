@@ -1,0 +1,158 @@
+.cast-section {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.7)), url('/images/background2.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cast-container {
+    width: 100%;
+    height: 100%;
+    max-width: 1600px;
+    position: relative;
+}
+
+.character-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: row;
+}
+
+@media (max-width: 768px) {
+    .character-view {
+        flex-direction: column-reverse;
+    }
+}
+
+.text-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    z-index: 2;
+    /* Removed background gradient that felt like a card */
+}
+
+@media (max-width: 768px) {
+    .text-content {
+        padding: 2rem;
+        background: rgba(5, 5, 5, 0.7);
+        /* Subtle backdrop on mobile only */
+        flex: 0.6;
+    }
+}
+
+.char-id {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    letter-spacing: 0.5em;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(185, 28, 28, 0.5);
+}
+
+.char-name {
+    font-size: clamp(3rem, 8vw, 7rem);
+    /* Slightly larger */
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+.divider {
+    height: 4px;
+    width: 60px;
+    /* Specific width */
+    background: var(--accent-color);
+    margin-bottom: 2rem;
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+.char-description {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.8;
+    color: #eee;
+    max-width: 500px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.image-content {
+    flex: 1;
+    position: relative;
+    overflow: visible;
+    /* Allow image to feel like it's popping out */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .image-content {
+        flex: 0.4;
+    }
+}
+
+.image-wrapper {
+    width: 90%;
+    height: 90%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.char-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Don't crop portraits */
+    object-position: center;
+    mix-blend-mode: screen;
+    filter: brightness(1.1) contrast(1.1);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+
+.nav-controls {
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    display: flex;
+    gap: 2rem;
+    z-index: 10;
+}
+
+@media (max-width: 768px) {
+    .nav-controls {
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.nav-btn {
+    color: white;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    opacity: 1;
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
